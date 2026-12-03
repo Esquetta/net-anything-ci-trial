@@ -64,5 +64,49 @@
     "steps": [
       "order"
     ]
+  },
+  {
+    "why": "Anti-forgery cookie name ends in a hash of the app's folder path.",
+    "in": [
+      "cookie"
+    ],
+    "pattern": "^\\.AspNetCore\\.Antiforgery\\.[\\w-]+",
+    "replace": ".AspNetCore.Antiforgery.<APP-PATH-HASH>",
+    "steps": [
+      "home"
+    ]
+  },
+  {
+    "why": "Name of the machine the app runs on: another machine, or a build server, has another.",
+    "in": [
+      "body"
+    ],
+    "pattern": "(?i)\\b{machineName}\\b",
+    "replace": "<MACHINE>",
+    "steps": [
+      "host"
+    ]
+  },
+  {
+    "why": "Date and time rendered from the clock (en-US, 12-hour).",
+    "in": [
+      "body"
+    ],
+    "pattern": "\\d{1,2}/\\d{1,2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} [AP]M",
+    "replace": "<DATETIME-12H>",
+    "steps": [
+      "order"
+    ]
+  },
+  {
+    "why": "UTC offset of the machine's time zone after a local time: another machine can be in another time zone.",
+    "in": [
+      "body"
+    ],
+    "pattern": "(<DATETIME(?:-12H|-24H)?>)( ?){localOffset}",
+    "replace": "${1}${2}<LOCAL-OFFSET>",
+    "steps": [
+      "order"
+    ]
   }
 ]

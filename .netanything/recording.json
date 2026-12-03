@@ -33,7 +33,7 @@
       "lines": [
         "status: 200",
         "content-type: text/html",
-        "<p>Order <GUID></p><p>Placed <DATETIME-12H> +03:00</p><p>Total 34.00</p>"
+        "<p>Order <GUID></p><p>Placed <DATETIME-12H> <LOCAL-OFFSET></p><p>Total 34.00</p>"
       ]
     },
     {
