@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Esquetta/net-anything
-          ref: 5f747075f2f84ed59cbe240ea8f30b6817279773
+          ref: dc64ed351f2631778cea70671f6af5603e7c4193
           path: tool
 
       - uses: actions/setup-dotnet@v4
@@ -38,12 +38,6 @@ jobs:
           "$HOME/.dotnet/tools" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
           # The tool's checkout must not count as a change to this repository.
           Remove-Item -Recurse -Force tool
-
-      # The fixture renders local times with their UTC offset, and the clock rule keeps the offset compared.
-      # The recording was made at UTC+03:00, so the runner uses that time zone.
-      - name: Use the recording machine's time zone
-        run: |
-          if ($IsWindows) { tzutil /s "Turkey Standard Time" } else { "TZ=Europe/Istanbul" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV }
 
       - name: Machine name and time zone
         run: '"This runner is $([Environment]::MachineName), UTC offset $([TimeZoneInfo]::Local.BaseUtcOffset)"'
