@@ -1,0 +1,56 @@
+name: gate
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  gate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The gate reads git history to check where the recording was committed.
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Esquetta/net-anything
+          ref: 5f747075f2f84ed59cbe240ea8f30b6817279773
+          path: tool
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: tool/global.json
+
+      - name: Install net-anything from source
+        run: |
+          dotnet pack tool/src/NetAnything -c Release -o "$env:RUNNER_TEMP/pkg"
+          dotnet tool install --global net-anything --add-source "$env:RUNNER_TEMP/pkg"
+          "$HOME/.dotnet/tools" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          # The tool's checkout must not count as a change to this repository.
+          Remove-Item -Recurse -Force tool
+
+      - name: Machine name
+        run: '"This runner is $([Environment]::MachineName)"'
+
+      - name: Gate passes on this machine
+        run: net-anything gate --base main
+
+      - name: Gate fails when the page names another machine
+        env:
+          NETANYTHING_FIXTURE_HOST: some-other-box
+        run: |
+          $output = net-anything gate --base main | Out-String
+          $code = $LASTEXITCODE
+          $output
+          if ($code -eq 0 -or $output -notmatch '\+Served by some-other-box\.') { throw "expected the gate to fail on the host step (exit code $code)" }
+          $global:LASTEXITCODE = 0
