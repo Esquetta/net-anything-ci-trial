@@ -1,0 +1,8 @@
+[
+  { "id": "home", "method": "GET", "path": "/" },
+  { "id": "items", "method": "GET", "path": "/items" },
+  { "id": "add-item", "method": "POST", "path": "/items", "antiforgeryFrom": "home", "form": { "name": "Mug" } },
+  { "id": "order", "method": "GET", "path": "/orders/1" },
+  { "id": "order-missing", "method": "GET", "path": "/orders/9" },
+  { "id": "host", "method": "GET", "path": "/host" }
+]

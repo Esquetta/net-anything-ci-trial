@@ -1,0 +1,68 @@
+[
+  {
+    "why": "Anti-forgery token in a form: random per response.",
+    "in": [
+      "body"
+    ],
+    "pattern": "(name=\"__RequestVerificationToken\"[^>]*value=\")[^\"]+",
+    "replace": "${1}<TOKEN>",
+    "steps": [
+      "home"
+    ]
+  },
+  {
+    "why": "Anti-forgery cookie name ends in a hash of the app's folder path.",
+    "in": [
+      "cookie"
+    ],
+    "pattern": "^\\.AspNetCore\\.Antiforgery\\.[\\w-]+",
+    "replace": ".AspNetCore.Antiforgery.<APP-PATH-HASH>",
+    "steps": [
+      "home"
+    ]
+  },
+  {
+    "why": "Data-protected cookie value: random per response, key ring per machine.",
+    "in": [
+      "cookie"
+    ],
+    "pattern": "^([^=]+)=CfDJ8[\\w-]+",
+    "replace": "${1}=<PROTECTED>",
+    "steps": [
+      "home"
+    ]
+  },
+  {
+    "why": "Name of the machine the app runs on: another machine, or a build server, has another.",
+    "in": [
+      "body"
+    ],
+    "pattern": "(?i)\\b{machineName}\\b",
+    "replace": "<MACHINE>",
+    "steps": [
+      "host"
+    ]
+  },
+  {
+    "why": "GUID generated at run time.",
+    "in": [
+      "body"
+    ],
+    "pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+    "replace": "<GUID>",
+    "steps": [
+      "order"
+    ]
+  },
+  {
+    "why": "Date and time rendered from the clock (en-US, 12-hour).",
+    "in": [
+      "body"
+    ],
+    "pattern": "\\d{1,2}/\\d{1,2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} [AP]M",
+    "replace": "<DATETIME-12H>",
+    "steps": [
+      "order"
+    ]
+  }
+]

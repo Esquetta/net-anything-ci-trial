@@ -1,0 +1,57 @@
+{
+  "steps": [
+    {
+      "id": "home",
+      "lines": [
+        "status: 200",
+        "content-type: text/html",
+        "set-cookie: .AspNetCore.Antiforgery.<APP-PATH-HASH>=<PROTECTED>; httponly; path=/; samesite=strict",
+        "<h1>Fixture shop</h1>",
+        "<form method=\"post\" action=\"/items\">",
+        "<input name=\"name\" />",
+        "<input name=\"__RequestVerificationToken\" type=\"hidden\" value=\"<TOKEN>\" /></form>"
+      ]
+    },
+    {
+      "id": "items",
+      "lines": [
+        "status: 200",
+        "cache-control: no-store",
+        "content-type: application/json",
+        "[{\"id\":1,\"name\":\"Mug\",\"price\":8.50}]"
+      ]
+    },
+    {
+      "id": "add-item",
+      "lines": [
+        "status: 302",
+        "location: /items"
+      ]
+    },
+    {
+      "id": "order",
+      "lines": [
+        "status: 200",
+        "content-type: text/html",
+        "<p>Order <GUID></p><p>Placed <DATETIME-12H> +03:00</p><p>Total 34.00</p>"
+      ]
+    },
+    {
+      "id": "order-missing",
+      "lines": [
+        "status: 400",
+        "content-type: text/plain; charset=utf-8",
+        "No such order."
+      ]
+    },
+    {
+      "id": "host",
+      "lines": [
+        "status: 200",
+        "content-type: text/plain; charset=utf-8",
+        "Served by <MACHINE>."
+      ]
+    }
+  ],
+  "format": 5
+}

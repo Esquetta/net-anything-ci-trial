@@ -1,0 +1,8 @@
+{
+  "start": {
+    "command": "net-anything",
+    "args": ["fixture", "{baseUrl}"]
+  },
+  "baseUrl": "http://127.0.0.1:5106",
+  "readyPath": "/"
+}
