@@ -39,8 +39,14 @@ jobs:
           # The tool's checkout must not count as a change to this repository.
           Remove-Item -Recurse -Force tool
 
-      - name: Machine name
-        run: '"This runner is $([Environment]::MachineName)"'
+      # The fixture renders local times with their UTC offset, and the clock rule keeps the offset compared.
+      # The recording was made at UTC+03:00, so the runner uses that time zone.
+      - name: Use the recording machine's time zone
+        run: |
+          if ($IsWindows) { tzutil /s "Turkey Standard Time" } else { "TZ=Europe/Istanbul" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV }
+
+      - name: Machine name and time zone
+        run: '"This runner is $([Environment]::MachineName), UTC offset $([TimeZoneInfo]::Local.BaseUtcOffset)"'
 
       - name: Gate passes on this machine
         run: net-anything gate --base main
