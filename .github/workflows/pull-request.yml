@@ -20,26 +20,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/checkout@v4
-        with:
-          repository: Esquetta/net-anything
-          ref: 2da4fec2e7b6e6566a394e61dd01bcc8ac7ea3c3
-          path: tool
-
       - uses: actions/setup-dotnet@v4
         with:
-          global-json-file: tool/global.json
-          dotnet-version: 8.0.x
+          dotnet-version: |
+            8.0.x
+            10.0.x
 
-      # Until the tool is on NuGet it is installed from source, and the action is told not to install it.
-      - name: Install net-anything from source
-        shell: pwsh
-        run: |
-          dotnet pack tool/src/NetAnything -c Release -o "$env:RUNNER_TEMP/pkg"
-          dotnet tool install --global net-anything --add-source "$env:RUNNER_TEMP/pkg"
-          Remove-Item -Recurse -Force tool
-
-      - uses: Esquetta/net-anything@2da4fec2e7b6e6566a394e61dd01bcc8ac7ea3c3
+      - uses: Esquetta/net-anything@v0.1.0
         with:
-          install: false
           comment: ${{ matrix.os == 'ubuntu-latest' }}
