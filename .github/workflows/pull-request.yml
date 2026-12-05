@@ -1,0 +1,45 @@
+name: pull request
+
+# Tries the net-anything GitHub Action on a pull request: the gate's result is written as a comment.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  gate:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Esquetta/net-anything
+          ref: 7a02924bf26661585fa986dffbc2b2040f1056f2
+          path: tool
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: tool/global.json
+          dotnet-version: 8.0.x
+
+      # Until the tool is on NuGet it is installed from source, and the action is told not to install it.
+      - name: Install net-anything from source
+        shell: pwsh
+        run: |
+          dotnet pack tool/src/NetAnything -c Release -o "$env:RUNNER_TEMP/pkg"
+          dotnet tool install --global net-anything --add-source "$env:RUNNER_TEMP/pkg"
+          Remove-Item -Recurse -Force tool
+
+      - uses: Esquetta/net-anything@7a02924bf26661585fa986dffbc2b2040f1056f2
+        with:
+          install: false
+          comment: ${{ matrix.os == 'ubuntu-latest' }}
