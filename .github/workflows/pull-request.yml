@@ -43,5 +43,3 @@ jobs:
         with:
           install: false
           comment: ${{ matrix.os == 'ubuntu-latest' }}
-        env:
-          NETANYTHING_FIXTURE_HOST: some-other-box
